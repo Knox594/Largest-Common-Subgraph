@@ -167,15 +167,26 @@ if __name__ == "__main__":
             "Verbosity of the SAT solver used."
         ),
     )
+    
+    parser.add_argument(
+        "-k",
+        type=int,
+        help=(
+            "Only decide whether a common induced subgraph with >= K vertices exists "
+            "(one solver call). Default: find the largest one."
+        ),
+    )
 
     args = parser.parse_args()
+    if args.k is not None and args.k < 1:
+        parser.error("-k must be >= 1")
 
     g1, g2 = load_instance(args.input)
 
     fixed = encode(g1, g2)
     fixed_text = "".join(' '.join(str(lit) for lit in clause) + '\n' for clause in fixed)
 
-    best, k = [], 1
+    best, k = [], (args.k or 1)
     while k <= min(N1, N2):
         cnf, nr_vars = encode_bound(k)
         result = call_solver(fixed_text, len(fixed), cnf, nr_vars, args.output, args.solver, args.verb)
@@ -190,4 +201,9 @@ if __name__ == "__main__":
         print("k >= " + str(k) + ": SAT, found " + str(len(best)) + " vertices")
         k = len(best) + 1
 
-    print_result(g1, best)
+    if args.k and not best:
+        print("UNSATISFIABLE: no common induced subgraph with >= " + str(args.k) + " vertices")
+    else:
+        if args.k:
+            print("SATIFIABLE: a common induced subgraph with >= " + str(args.k) + " vertices")
+        print_result(g1, best)
