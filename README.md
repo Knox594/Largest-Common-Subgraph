@@ -60,7 +60,7 @@ only the counter (5) is regenerated.
 
 ### Running
 
-    python mcis.py [-i INPUT] [-o OUTPUT] [-s SOLVER] [-v {0,1}] [-k K]
+    python LargestCommonSubgraph.py [-i INPUT] [-o OUTPUT] [-s SOLVER] [-v {0,1}] [-k K]
 
 | Option | Default | Meaning |
 |---|---|---|
