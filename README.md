@@ -15,10 +15,6 @@ Its size is |S|.
 * (`-k K`): is there a common induced subgraph with |S| ≥ K?
 * find a common induced subgraph with the largest |S|.
 
-Example: G1 = path 0-1-2-3 and G2 = triangle 0-1-2 with an extra edge 2-3. S = {1, 2, 3} with
-f = {1→0, 2→2, 3→3} is a common induced subgraph of size 3. There is none of size 4, because
-then f would be an isomorphism G1 ≅ G2, but |E1| = 3 ≠ 4 = |E2|.
-
 ## 2. The CNF encoding
 
 Write n1 = |V1|, n2 = |V2|, vertices are 0 … n−1.
