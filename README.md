@@ -145,3 +145,24 @@ is a single edge, 2 vertices.)
 creates two random graphs G(N, 0.5) and *plants* a common induced subgraph on K vertices (K random
 vertices of G1 are matched to K random vertices of G2, and G2's edges between them are copied from G1),
 so the instance with `-k K` is guaranteed satisfiable.
+
+### Experiment: how large an instance can the script solve?
+
+**Setup.** Two random graphs, created with
+`python gen_instance.py n 0 SEED exp.in` for n = 10, 12, …, 20 and seeds 1–5.
+The script was run in optimisation mode (`python LargestCommonSubgraph.py -i exp.in`, no `-k`), so every
+run asks k = 1, 2, … until the first UNSAT. Time limit 300 s per run.
+The formula size is that of the last formula, i.e. the UNSAT call for k = optimum + 1.
+
+| n | optimum | median time | min – max time | variables | clauses (median) | solved |
+|---|---|---|---|---|---|---|
+| 10 | 6 – 8 | 1.2 s | 1.2 – 1.6 s | 119 – 137 | 5,456 | 5 / 5 |
+| 12 | 8 – 9 | 2.7 s | 2.3 – 2.9 s | 178 – 189 | 11,153 | 5 / 5 |
+| 14 | 9 | 6.4 s | 6.0 – 8.7 s | 262 | 20,567 | 5 / 5 |
+| 16 | 9 – 10 | 24.1 s | 19.0 – 37.5 s | 347 – 362 | 34,960 | 5 / 5 |
+| 18 | 10 – 11 | 92.9 s | 55.6 – 148.9 s | 444 – 461 | 55,533 | 5 / 5 |
+| 20 | – | > 300 s | – | – | – | 0 / 2 (timeout) |
+
+* All instances up to **n = 14 are solved in under 10 s**, up to **n = 16 in under a minute**, and
+  up to **n = 18 within about 2.5 minutes**. For **n = 20 both tried seeds exceeded 300 s**, so the
+  practical limit for random G(n, 0.5) graphs is about n = 18 vertices per graph.
