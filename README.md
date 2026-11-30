@@ -72,6 +72,7 @@ only the counter (5) is regenerated.
 | `-o`, `--output` | `formula.cnf` | where the DIMACS formula is written; holds the last formula solved |
 | `-s`, `--solver` | `glucose-syrup` | name of the solver executable
 | `-v`, `--verb` | `1` | verbosity passed to the solver (0 or 1) |
+| `-k` | - | Is there a common induced subgraph with >= K vertices? Without "-k", the largest one is computed|
 
 ### Input format
 
